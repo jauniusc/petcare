@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.TreeView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<TabPane fx:id="tabPane" prefHeight="700.0" prefWidth="1100.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.petcare.fxControllers.MainForm">
+  <tabs>
+    <Tab fx:id="usersTab" onSelectionChanged="#loadInfo" text="Vartotojai">
+      <content>
+        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="670.0" prefWidth="1100.0">
+               <children>
+                  <TableView fx:id="usersTable" layoutX="14.0" layoutY="14.0" onMouseClicked="#setUserForUpdate" prefHeight="610.0" prefWidth="565.0">
+                    <columns>
+                      <TableColumn fx:id="usernameCol" prefWidth="120.0" text="Prisijungimo vardas" />
+                      <TableColumn fx:id="nameCol" prefWidth="115.0" text="Vardas / pavadinimas" />
+                      <TableColumn fx:id="surnameCol" prefWidth="110.0" text="Pavardė" />
+                      <TableColumn fx:id="userTypeCol" prefWidth="130.0" text="Tipas" />
+                      <TableColumn fx:id="blockedCol" prefWidth="85.0" text="Užblokuotas" />
+                    </columns>
+                  </TableView>
+                  <Label layoutX="600.0" layoutY="20.0" text="Vartotojo tipas:" />
+                  <RadioButton fx:id="adminRadio" layoutX="600.0" layoutY="45.0" mnemonicParsing="false" onAction="#showRelatedFields" text="Administratorius">
+                     <toggleGroup>
+                        <ToggleGroup fx:id="userType" />
+                     </toggleGroup>
+                  </RadioButton>
+                  <RadioButton fx:id="clientRadio" layoutX="780.0" layoutY="45.0" mnemonicParsing="false" onAction="#showRelatedFields" text="Klientas" toggleGroup="$userType" />
+                  <RadioButton fx:id="companyRadio" layoutX="600.0" layoutY="75.0" mnemonicParsing="false" onAction="#showRelatedFields" text="Įmonė" toggleGroup="$userType" />
+                  <RadioButton fx:id="employeeRadio" layoutX="780.0" layoutY="75.0" mnemonicParsing="false" onAction="#showRelatedFields" selected="true" text="Prižiūrėtojas" toggleGroup="$userType" />
+                  <Label layoutX="600.0" layoutY="119.0" text="Prisijungimo vardas" />
+                  <TextField fx:id="usernameField" layoutX="780.0" layoutY="115.0" prefWidth="260.0" />
+                  <Label layoutX="600.0" layoutY="154.0" text="Slaptažodis" />
+                  <PasswordField fx:id="passwordField" layoutX="780.0" layoutY="150.0" prefWidth="260.0" promptText="tuščias = nekeičiamas" />
+                  <Label layoutX="600.0" layoutY="189.0" text="Vardas / pavadinimas" />
+                  <TextField fx:id="nameField" layoutX="780.0" layoutY="185.0" prefWidth="260.0" />
+                  <Label layoutX="600.0" layoutY="224.0" text="Pavardė" />
+                  <TextField fx:id="surnameField" layoutX="780.0" layoutY="220.0" prefWidth="260.0" />
+                  <CheckBox fx:id="blockedCheck" layoutX="780.0" layoutY="258.0" mnemonicParsing="false" text="Užblokuotas" />
+                  <Pane fx:id="companyPane" layoutX="600.0" layoutY="292.0" prefHeight="40.0" prefWidth="440.0" visible="false">
+                     <children>
+                        <Label layoutY="4.0" text="Miestas" />
+                        <TextField fx:id="cityField" layoutX="180.0" prefWidth="260.0" />
+                     </children>
+                  </Pane>
+                  <Pane fx:id="employeePane" layoutX="600.0" layoutY="292.0" prefHeight="40.0" prefWidth="440.0">
+                     <children>
+                        <Label layoutY="4.0" text="Įmonė" />
+                        <ComboBox fx:id="employeeCompanyField" layoutX="180.0" prefWidth="260.0" />
+                     </children>
+                  </Pane>
+                  <Button layoutX="600.0" layoutY="350.0" mnemonicParsing="false" onAction="#createNewUser" prefWidth="100.0" text="Sukurti" />
+                  <Button layoutX="710.0" layoutY="350.0" mnemonicParsing="false" onAction="#updateUser" prefWidth="100.0" text="Atnaujinti" />
+                  <Button layoutX="820.0" layoutY="350.0" mnemonicParsing="false" onAction="#deleteUser" prefWidth="100.0" text="Ištrinti" />
+                  <Button layoutX="930.0" layoutY="350.0" mnemonicParsing="false" onAction="#clearUserFields" prefWidth="100.0" text="Išvalyti" />
+                  <Button layoutX="600.0" layoutY="395.0" mnemonicParsing="false" onAction="#openSchedule" prefWidth="210.0" text="Prižiūrėtojo darbo laikas" />
+               </children>
+        </AnchorPane>
+      </content>
+    </Tab>
+    <Tab fx:id="petsTab" onSelectionChanged="#loadInfo" text="Gyvūnai">
+      <content>
+        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="670.0" prefWidth="1100.0">
+               <children>
+                  <TableView fx:id="petsTable" layoutX="14.0" layoutY="14.0" onMouseClicked="#setPetForUpdate" prefHeight="610.0" prefWidth="565.0">
+                    <columns>
+                      <TableColumn fx:id="petNameCol" prefWidth="140.0" text="Vardas" />
+                      <TableColumn fx:id="petSpeciesCol" prefWidth="120.0" text="Rūšis" />
+                      <TableColumn fx:id="petSizeCol" prefWidth="120.0" text="Dydis" />
+                      <TableColumn fx:id="petOwnerCol" prefWidth="180.0" text="Klientas" />
+                    </columns>
+                  </TableView>
+                  <Label layoutX="600.0" layoutY="24.0" text="Vardas" />
+                  <TextField fx:id="petNameField" layoutX="720.0" layoutY="20.0" prefWidth="220.0" />
+                  <Label layoutX="600.0" layoutY="64.0" text="Rūšis" />
+                  <ComboBox fx:id="petSpeciesField" layoutX="720.0" layoutY="60.0" prefWidth="220.0" />
+                  <Label layoutX="600.0" layoutY="104.0" text="Dydis" />
+                  <ComboBox fx:id="petSizeField" layoutX="720.0" layoutY="100.0" prefWidth="220.0" />
+                  <Label layoutX="600.0" layoutY="144.0" text="Klientas" />
+                  <ComboBox fx:id="petOwnerField" layoutX="720.0" layoutY="140.0" prefWidth="220.0" />
+                  <Button layoutX="600.0" layoutY="195.0" mnemonicParsing="false" onAction="#createPet" prefWidth="100.0" text="Sukurti" />
+                  <Button layoutX="710.0" layoutY="195.0" mnemonicParsing="false" onAction="#updatePet" prefWidth="100.0" text="Atnaujinti" />
+                  <Button layoutX="820.0" layoutY="195.0" mnemonicParsing="false" onAction="#deletePet" prefWidth="100.0" text="Ištrinti" />
+                  <Button layoutX="930.0" layoutY="195.0" mnemonicParsing="false" onAction="#clearPetFields" prefWidth="100.0" text="Išvalyti" />
+               </children>
+        </AnchorPane>
+      </content>
+    </Tab>
+    <Tab fx:id="servicesTab" onSelectionChanged="#loadInfo" text="Paslaugos">
+      <content>
+        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="670.0" prefWidth="1100.0">
+               <children>
+                  <ListView fx:id="servicesList" layoutX="14.0" layoutY="14.0" onMouseClicked="#setServiceForUpdate" prefHeight="610.0" prefWidth="260.0" />
+                  <Label layoutX="290.0" layoutY="18.0" text="Pavadinimas" />
+                  <TextField fx:id="serviceTitleField" layoutX="410.0" layoutY="14.0" prefWidth="210.0" />
+                  <Label layoutX="290.0" layoutY="52.0" text="Aprašymas" />
+                  <TextArea fx:id="serviceDescriptionField" layoutX="410.0" layoutY="48.0" prefHeight="70.0" prefWidth="210.0" wrapText="true" />
+                  <Label layoutX="290.0" layoutY="132.0" text="Tipas" />
+                  <ComboBox fx:id="serviceTypeField" layoutX="410.0" layoutY="128.0" prefWidth="210.0" />
+                  <Label layoutX="290.0" layoutY="166.0" text="Kaina (EUR)" />
+                  <TextField fx:id="servicePriceField" layoutX="410.0" layoutY="162.0" prefWidth="210.0" />
+                  <Label layoutX="290.0" layoutY="200.0" text="Trukmė (min.)" />
+                  <TextField fx:id="serviceDurationField" layoutX="410.0" layoutY="196.0" prefWidth="210.0" />
+                  <Label layoutX="290.0" layoutY="234.0" text="Teikimo vieta" />
+                  <ComboBox fx:id="serviceLocationField" layoutX="410.0" layoutY="230.0" prefWidth="210.0" />
+                  <Label layoutX="290.0" layoutY="268.0" text="Max gyvūno dydis" />
+                  <ComboBox fx:id="serviceMaxPetSizeField" layoutX="410.0" layoutY="264.0" prefWidth="210.0" />
+                  <Label layoutX="290.0" layoutY="302.0" text="Įmonė" />
+                  <ComboBox fx:id="serviceCompanyField" layoutX="410.0" layoutY="298.0" prefWidth="210.0" />
+                  <Label layoutX="290.0" layoutY="336.0" text="Gyvūnų rūšys" />
+                  <ListView fx:id="serviceAllowedSpeciesList" layoutX="410.0" layoutY="332.0" prefHeight="95.0" prefWidth="210.0" />
+                  <CheckBox fx:id="serviceUnavailableCheck" layoutX="410.0" layoutY="437.0" mnemonicParsing="false" text="Laikinai neteikiama" />
+                  <Button layoutX="290.0" layoutY="475.0" mnemonicParsing="false" onAction="#createService" prefWidth="100.0" text="Sukurti" />
+                  <Button layoutX="400.0" layoutY="475.0" mnemonicParsing="false" onAction="#updateService" prefWidth="100.0" text="Atnaujinti" />
+                  <Button layoutX="510.0" layoutY="475.0" mnemonicParsing="false" onAction="#deleteService" prefWidth="100.0" text="Ištrinti" />
+                  <Button layoutX="290.0" layoutY="515.0" mnemonicParsing="false" onAction="#clearServiceFields" prefWidth="100.0" text="Išvalyti" />
+                  <Button layoutX="400.0" layoutY="515.0" mnemonicParsing="false" onAction="#openCalendar" prefWidth="210.0" text="Kalendorius (laisvi laikai)" />
+                  <Label layoutX="640.0" layoutY="14.0" text="Įmonės prižiūrėtojai" />
+                  <ListView fx:id="companyEmployeesList" layoutX="640.0" layoutY="34.0" prefHeight="150.0" prefWidth="210.0" />
+                  <Label layoutX="870.0" layoutY="14.0" text="Priskirti paslaugai" />
+                  <ListView fx:id="assignedCaregiversList" layoutX="870.0" layoutY="34.0" prefHeight="150.0" prefWidth="210.0" />
+                  <Button layoutX="640.0" layoutY="192.0" mnemonicParsing="false" onAction="#assignCaregiver" prefWidth="210.0" text="Priskirti" />
+                  <Button layoutX="870.0" layoutY="192.0" mnemonicParsing="false" onAction="#removeCaregiver" prefWidth="210.0" text="Pašalinti" />
+                  <Button layoutX="640.0" layoutY="226.0" mnemonicParsing="false" onAction="#openCaregiverSchedule" prefWidth="210.0" text="Prižiūrėtojo darbo laikas" />
+                  <Label layoutX="640.0" layoutY="264.0" text="Rezervacijų istorija" />
+                  <ListView fx:id="serviceHistoryList" layoutX="640.0" layoutY="284.0" prefHeight="130.0" prefWidth="440.0" />
+                  <Label layoutX="640.0" layoutY="424.0" text="Laikas, kai paslauga neteikiama" />
+                  <ListView fx:id="servicePeriodsList" layoutX="640.0" layoutY="444.0" prefHeight="80.0" prefWidth="440.0" />
+                  <DatePicker fx:id="periodFromDate" layoutX="640.0" layoutY="534.0" prefWidth="130.0" promptText="Nuo" />
+                  <TextField fx:id="periodFromTime" layoutX="775.0" layoutY="534.0" prefWidth="70.0" promptText="09:00" />
+                  <DatePicker fx:id="periodToDate" layoutX="860.0" layoutY="534.0" prefWidth="130.0" promptText="Iki" />
+                  <TextField fx:id="periodToTime" layoutX="995.0" layoutY="534.0" prefWidth="70.0" promptText="18:00" />
+                  <Button layoutX="640.0" layoutY="572.0" mnemonicParsing="false" onAction="#addServicePeriod" prefWidth="100.0" text="Pridėti" />
+                  <Button layoutX="750.0" layoutY="572.0" mnemonicParsing="false" onAction="#removeServicePeriod" prefWidth="100.0" text="Pašalinti" />
+                  <Button layoutX="860.0" layoutY="572.0" mnemonicParsing="false" onAction="#clearServicePeriodFields" prefWidth="100.0" text="Išvalyti" />
+               </children>
+        </AnchorPane>
+      </content>
+    </Tab>
+    <Tab fx:id="reservationsTab" onSelectionChanged="#loadInfo" text="Rezervacijos">
+      <content>
+        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="670.0" prefWidth="1100.0">
+               <children>
+                  <TableView fx:id="reservationsTable" layoutX="14.0" layoutY="14.0" prefHeight="420.0" prefWidth="700.0">
+                    <columns>
+                      <TableColumn fx:id="reservationClientCol" prefWidth="110.0" text="Klientas" />
+                      <TableColumn fx:id="reservationPetCol" prefWidth="120.0" text="Gyvūnas" />
+                      <TableColumn fx:id="reservationServiceCol" prefWidth="130.0" text="Paslauga" />
+                      <TableColumn fx:id="reservationCaregiverCol" prefWidth="120.0" text="Prižiūrėtojas" />
+                      <TableColumn fx:id="reservationStartCol" prefWidth="130.0" text="Pradžia" />
+                      <TableColumn fx:id="reservationStatusCol" prefWidth="88.0" text="Būsena" />
+                    </columns>
+                  </TableView>
+                  <Button layoutX="14.0" layoutY="445.0" mnemonicParsing="false" onAction="#confirmReservation" prefWidth="100.0" text="Patvirtinti" />
+                  <Button layoutX="124.0" layoutY="445.0" mnemonicParsing="false" onAction="#cancelReservation" prefWidth="100.0" text="Atšaukti" />
+                  <Button layoutX="234.0" layoutY="445.0" mnemonicParsing="false" onAction="#openMessages" prefWidth="100.0" text="Žinutės" />
+                  <Button layoutX="344.0" layoutY="445.0" mnemonicParsing="false" onAction="#deleteReservation" prefWidth="120.0" text="Ištrinti (admin)" />
+                  <Button layoutX="474.0" layoutY="445.0" mnemonicParsing="false" onAction="#openReservationInfo" prefWidth="110.0" text="Informacija" />
+                  <Label layoutX="735.0" layoutY="14.0" text="Laisvi laikai (laikas + prižiūrėtojas)" />
+                  <DatePicker fx:id="slotDateField" layoutX="735.0" layoutY="34.0" prefWidth="170.0" />
+                  <Button layoutX="915.0" layoutY="34.0" mnemonicParsing="false" onAction="#showSlotsForSelected" prefWidth="170.0" text="Rodyti pasirinktai" />
+                  <ListView fx:id="freeSlotsList" layoutX="735.0" layoutY="70.0" prefHeight="300.0" prefWidth="350.0" />
+                  <Button layoutX="735.0" layoutY="380.0" mnemonicParsing="false" onAction="#changeTimeOrCaregiver" prefWidth="350.0" text="Pakeisti laiką / prižiūrėtoją" />
+                  <Pane fx:id="newReservationPane" layoutX="14.0" layoutY="490.0" prefHeight="140.0" prefWidth="700.0">
+                     <children>
+                        <Label text="Nauja rezervacija (administratorius). Laikas pasirenkamas dešinėje esančiame sąraše.">
+                           <font>
+                              <Font name="System Bold" size="13.0" />
+                           </font>
+                        </Label>
+                        <Label layoutY="34.0" text="Klientas" />
+                        <ComboBox fx:id="reservationClientField" layoutX="90.0" layoutY="30.0" prefWidth="210.0" />
+                        <Label layoutY="69.0" text="Gyvūnas" />
+                        <ComboBox fx:id="reservationPetField" layoutX="90.0" layoutY="65.0" prefWidth="210.0" />
+                        <Label layoutX="330.0" layoutY="34.0" text="Paslauga" />
+                        <ComboBox fx:id="reservationServiceField" layoutX="410.0" layoutY="30.0" prefWidth="230.0" />
+                        <Button layoutX="410.0" layoutY="65.0" mnemonicParsing="false" onAction="#showSlotsForNew" prefWidth="230.0" text="Rodyti laisvus laikus" />
+                        <Button layoutX="410.0" layoutY="100.0" mnemonicParsing="false" onAction="#createReservation" prefWidth="230.0" text="Sukurti rezervaciją" />
+                        <Button layoutX="90.0" layoutY="100.0" mnemonicParsing="false" onAction="#clearReservationFields" prefWidth="210.0" text="Išvalyti" />
+                     </children>
+                  </Pane>
+               </children>
+        </AnchorPane>
+      </content>
+    </Tab>
+    <Tab fx:id="messagesTab" onSelectionChanged="#loadInfo" text="Žinutės">
+      <content>
+        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="670.0" prefWidth="1100.0">
+               <children>
+                  <ListView fx:id="allMessagesList" layoutX="14.0" layoutY="14.0" onMouseClicked="#setMessageForUpdate" prefHeight="610.0" prefWidth="700.0" />
+                  <Label layoutX="735.0" layoutY="14.0" text="Rezervacija" />
+                  <ComboBox fx:id="messageReservationField" layoutX="735.0" layoutY="34.0" prefWidth="350.0" />
+                  <Label layoutX="735.0" layoutY="70.0" text="Žinutės tekstas" />
+                  <TextArea fx:id="messageEditField" layoutX="735.0" layoutY="90.0" prefHeight="150.0" prefWidth="350.0" wrapText="true" />
+                  <Button layoutX="735.0" layoutY="250.0" mnemonicParsing="false" onAction="#createMessage" prefWidth="100.0" text="Sukurti" />
+                  <Button layoutX="845.0" layoutY="250.0" mnemonicParsing="false" onAction="#updateMessage" prefWidth="100.0" text="Atnaujinti" />
+                  <Button layoutX="955.0" layoutY="250.0" mnemonicParsing="false" onAction="#deleteMessage" prefWidth="100.0" text="Ištrinti" />
+               </children>
+        </AnchorPane>
+      </content>
+    </Tab>
+    <Tab fx:id="incidentsTab" onSelectionChanged="#loadInfo" text="Incidentai">
+      <content>
+        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="670.0" prefWidth="1100.0">
+               <children>
+                  <ListView fx:id="incidentsList" layoutX="14.0" layoutY="14.0" onMouseClicked="#setIncidentForUpdate" prefHeight="610.0" prefWidth="700.0" />
+                  <Label layoutX="735.0" layoutY="14.0" text="Rezervacija" />
+                  <ComboBox fx:id="incidentReservationField" layoutX="735.0" layoutY="34.0" prefWidth="350.0" />
+                  <Label layoutX="735.0" layoutY="70.0" text="Incidento aprašymas" />
+                  <TextArea fx:id="incidentEditField" layoutX="735.0" layoutY="90.0" prefHeight="150.0" prefWidth="350.0" wrapText="true" />
+                  <Button layoutX="735.0" layoutY="250.0" mnemonicParsing="false" onAction="#createIncident" prefWidth="100.0" text="Sukurti" />
+                  <Button layoutX="845.0" layoutY="250.0" mnemonicParsing="false" onAction="#updateIncident" prefWidth="100.0" text="Atnaujinti" />
+                  <Button layoutX="955.0" layoutY="250.0" mnemonicParsing="false" onAction="#deleteIncident" prefWidth="100.0" text="Ištrinti" />
+               </children>
+        </AnchorPane>
+      </content>
+    </Tab>
+    <Tab fx:id="reviewsTab" onSelectionChanged="#loadInfo" text="Atsiliepimai">
+      <content>
+        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="670.0" prefWidth="1100.0">
+               <children>
+                  <ListView fx:id="reviewsList" layoutX="14.0" layoutY="14.0" onMouseClicked="#setReviewForUpdate" prefHeight="610.0" prefWidth="700.0" />
+                  <Label layoutX="735.0" layoutY="14.0" text="Rezervacija (užbaigta)" />
+                  <ComboBox fx:id="reviewReservationField" layoutX="735.0" layoutY="34.0" prefWidth="350.0" />
+                  <Label layoutX="735.0" layoutY="70.0" text="Kas ką vertina" />
+                  <ComboBox fx:id="reviewTypeField" layoutX="735.0" layoutY="90.0" prefWidth="350.0" />
+                  <Label layoutX="735.0" layoutY="126.0" text="Įvertinimas (1-5)" />
+                  <TextField fx:id="reviewRatingField" layoutX="735.0" layoutY="146.0" prefWidth="100.0" />
+                  <Label layoutX="735.0" layoutY="182.0" text="Komentaras" />
+                  <TextArea fx:id="reviewTextField" layoutX="735.0" layoutY="202.0" prefHeight="120.0" prefWidth="350.0" wrapText="true" />
+                  <CheckBox fx:id="reviewActiveCheck" layoutX="735.0" layoutY="332.0" mnemonicParsing="false" selected="true" text="Aktyvus (skaičiuojamas į įvertinimą)" />
+                  <Button layoutX="735.0" layoutY="365.0" mnemonicParsing="false" onAction="#createReview" prefWidth="100.0" text="Sukurti" />
+                  <Button layoutX="845.0" layoutY="365.0" mnemonicParsing="false" onAction="#updateReview" prefWidth="100.0" text="Atnaujinti" />
+                  <Button layoutX="955.0" layoutY="365.0" mnemonicParsing="false" onAction="#deleteReview" prefWidth="100.0" text="Ištrinti" />
+               </children>
+        </AnchorPane>
+      </content>
+    </Tab>
+    <Tab fx:id="commentsTab" onSelectionChanged="#loadInfo" text="Komentarai">
+      <content>
+        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="670.0" prefWidth="1100.0">
+               <children>
+                  <Label layoutX="14.0" layoutY="18.0" text="Įmonė" />
+                  <ComboBox fx:id="commentsCompanyField" layoutX="70.0" layoutY="14.0" onAction="#loadComments" prefWidth="250.0" />
+                  <TreeView fx:id="commentsTree" layoutX="14.0" layoutY="50.0" prefHeight="575.0" prefWidth="700.0" />
+                  <Label layoutX="735.0" layoutY="50.0" text="Komentaro tekstas" />
+                  <TextArea fx:id="commentTextField" layoutX="735.0" layoutY="70.0" prefHeight="120.0" prefWidth="350.0" wrapText="true" />
+                  <Button layoutX="735.0" layoutY="200.0" mnemonicParsing="false" onAction="#replyComment" prefWidth="100.0" text="Atsakyti" />
+                  <Button layoutX="845.0" layoutY="200.0" mnemonicParsing="false" onAction="#editComment" prefWidth="100.0" text="Redaguoti" />
+                  <Button layoutX="955.0" layoutY="200.0" mnemonicParsing="false" onAction="#deleteComment" prefWidth="100.0" text="Ištrinti" />
+                  <Button layoutX="735.0" layoutY="235.0" mnemonicParsing="false" onAction="#clearCommentField" prefWidth="100.0" text="Išvalyti" />
+               </children>
+        </AnchorPane>
+      </content>
+    </Tab>
+  </tabs>
+</TabPane>
